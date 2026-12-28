@@ -42,7 +42,7 @@ jobs:
           MAARG_PASSWORD: ${{ secrets.MAARG_PASSWORD }}
         run: |
           echo "Syncing Order Routing API..."
-          curl -f -s -u "$MAARG_USERNAME:$MAARG_PASSWORD" \
+          curl -fsS -u "$MAARG_USERNAME:$MAARG_PASSWORD" \
             https://dev-maarg.hotwax.io/rest/service.swagger/order-routing \
             -o order-routing.swagger.json
           gitbook openapi publish \
